@@ -1,0 +1,103 @@
+# ===========================================
+# Retail Sales Transaction Analysis
+# ===========================================
+
+# Step 1: Import Libraries
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Step 2: Create Sample Dataset
+# Columns: Product ID, Quantity Sold, Price per Unit
+data = np.array([
+    [101, 5, 200],
+    [102, 3, 150],
+    [103, 8, 100],
+    [104, 2, 300],
+    [105, 6, 250],
+    [101, 4, 200],
+    [102, 7, 150],
+    [103, 5, 100],
+    [104, 3, 300],
+    [105, 9, 250]
+])
+
+# Step 3: Display Dataset
+print("Retail Sales Data:\n", data)
+
+# Step 4: Separate Columns
+product_id = data[:, 0]
+quantity = data[:, 1]
+price = data[:, 2]
+
+# Step 5: Calculate Revenue per Transaction
+revenue = quantity * price
+print("\nRevenue per Transaction:\n", revenue)
+
+# Step 6: Total Revenue
+total_revenue = np.sum(revenue)
+print("\nTotal Revenue:", total_revenue)
+
+# Step 7: Average Revenue
+avg_revenue = np.mean(revenue)
+print("Average Revenue:", avg_revenue)
+
+# Step 8: Find Best Selling Product (by quantity)
+unique_products = np.unique(product_id)
+sales_per_product = []
+
+for p in unique_products:
+    total_qty = np.sum(quantity[product_id == p])
+    sales_per_product.append(total_qty)
+
+sales_per_product = np.array(sales_per_product)
+
+best_product = unique_products[np.argmax(sales_per_product)]
+print("\nBest Selling Product ID:", best_product)
+
+# Step 9: Find Highest Revenue Transaction
+max_rev = np.max(revenue)
+print("Highest Revenue Transaction:", max_rev)
+
+# Step 10: Find Lowest Revenue Transaction
+min_rev = np.min(revenue)
+print("Lowest Revenue Transaction:", min_rev)
+
+# Step 11: Identify High Value Transactions (> avg)
+print("\nHigh Value Transactions:")
+for i in range(len(revenue)):
+    if revenue[i] > avg_revenue:
+        print("Transaction", i, ":", revenue[i])
+
+# Step 12: Monthly Trend (Simulated)
+months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+          "Jul", "Aug", "Sep", "Oct"]
+
+monthly_sales = revenue
+
+# Step 13: Plot Sales Trend
+plt.figure()
+plt.plot(months, monthly_sales, marker='o')
+plt.title("Monthly Sales Trend")
+plt.xlabel("Months")
+plt.ylabel("Revenue")
+plt.grid()
+plt.show()
+
+# Step 14: Bar Chart for Product Sales
+plt.figure()
+plt.bar(unique_products, sales_per_product)
+plt.title("Sales per Product")
+plt.xlabel("Product ID")
+plt.ylabel("Quantity Sold")
+plt.show()
+
+# Step 15: Standard Deviation
+std_dev = np.std(revenue)
+print("\nRevenue Standard Deviation:", std_dev)
+
+# Step 16: Reshape Data
+reshaped = revenue.reshape(2, 5)
+print("\nReshaped Revenue Data:\n", reshaped)
+
+# Step 17: End Message
+print("\nRetail Sales Analysis Completed!")
